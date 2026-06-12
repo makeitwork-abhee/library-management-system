@@ -1,10 +1,10 @@
 package com.dexterBlaze.LMS.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.List;
 
 @Entity
 @Getter
@@ -17,13 +17,15 @@ public class Member {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long isbn;
+    private String name;
 
-    private String title;
+    private String email;
 
-    private String author;
+    private Long phoneNumber;
 
-    private String category;
+    private Long memberCode;
 
-    private String availableCopies;
+    @OneToMany(mappedBy = "member")
+    @JsonManagedReference
+    private List<BookIssue> bookIssues;
 }

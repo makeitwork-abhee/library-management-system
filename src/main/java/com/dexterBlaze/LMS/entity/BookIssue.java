@@ -1,9 +1,7 @@
 package com.dexterBlaze.LMS.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
@@ -21,13 +19,19 @@ public class BookIssue {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Long book_id;
-
-    private Long member_id;
-    
     private LocalDate issueDate;
 
     private LocalDate returnDate;
 
     private String status;
+
+    @ManyToOne
+    @JoinColumn(name = "book_id")
+    @JsonBackReference
+    private Book book;
+
+    @ManyToOne
+    @JoinTable(name = "member_id")
+    @JsonBackReference
+    private Member member;
 }
