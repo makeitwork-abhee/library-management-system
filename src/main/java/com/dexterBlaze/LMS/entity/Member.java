@@ -1,5 +1,6 @@
 package com.dexterBlaze.LMS.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
@@ -23,9 +24,10 @@ public class Member {
 
     private Long phoneNumber;
 
-    private Long memberCode;
+    private String memberCode;
 
-    @OneToMany(mappedBy = "member")
-    @JsonManagedReference
+    @OneToMany(mappedBy = "member", cascade = CascadeType.ALL)
+//    @JsonManagedReference("member-bookIssue")
+    @JsonIgnore
     private List<BookIssue> bookIssues;
 }

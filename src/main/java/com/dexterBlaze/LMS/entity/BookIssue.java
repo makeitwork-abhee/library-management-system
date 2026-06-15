@@ -1,11 +1,9 @@
 package com.dexterBlaze.LMS.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDate;
 
@@ -14,6 +12,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class BookIssue {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,11 +26,11 @@ public class BookIssue {
 
     @ManyToOne
     @JoinColumn(name = "book_id")
-    @JsonBackReference
+//    @JsonBackReference("bookIssue-book")
     private Book book;
 
     @ManyToOne
-    @JoinTable(name = "member_id")
-    @JsonBackReference
+    @JoinColumn(name = "member_id")
+//    @JsonBackReference("bookIssue-member")
     private Member member;
 }
