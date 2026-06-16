@@ -2,10 +2,8 @@ package com.dexterBlaze.LMS.dto;
 
 import com.dexterBlaze.LMS.entity.Book;
 import com.dexterBlaze.LMS.entity.Member;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.*;
 
 import java.time.LocalDate;
 
@@ -13,14 +11,19 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class BookIssueDto {
     private LocalDate issueDate;
 
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private LocalDate returnDate;
 
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String status;
 
-    private Book book;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private Long bookId;
 
-    private Member member;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    private Long memberId;
 }

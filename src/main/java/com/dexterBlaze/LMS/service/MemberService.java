@@ -8,8 +8,8 @@ import java.util.List;
 
 public interface MemberService {
     Result<Member> addMember(MemberDto memberDto);
-    Result<Object> getMemberByMemberId(Long memberId);
-    Result<Object> updateMember(Long id, MemberDto MemberDto);
-    Result<Object> deleteMemberById(Long id);
+    Result<Member> getMemberByMemberId(Long memberId);
+    Result<Member> updateMember(Long id, MemberDto MemberDto);
+    Result<Member> deleteMemberById(Long id);
     Result<List<Member>> getAllMembers();
 }

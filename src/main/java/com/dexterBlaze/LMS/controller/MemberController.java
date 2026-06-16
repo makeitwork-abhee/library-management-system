@@ -23,17 +23,17 @@ public class MemberController {
     }
 
     @GetMapping("/id/{id}")
-    public Result<Object> getMemberByMemberId(@PathVariable Long id) {
+    public Result<Member> getMemberByMemberId(@PathVariable Long id) {
         return memberService.getMemberByMemberId(id);
     }
 
     @PutMapping("id/{id}")
-    public Result<Object> updateMember(@PathVariable Long id, @RequestBody MemberDto memberDto) {
+    public Result<Member> updateMember(@PathVariable Long id, @RequestBody MemberDto memberDto) {
         return memberService.updateMember(id, memberDto);
     }
 
     @DeleteMapping("id/{id}")
-    public Result<Object> deleteMemberById(@PathVariable Long id) {
+    public Result<Member> deleteMemberById(@PathVariable Long id) {
         return memberService.deleteMemberById(id);
     }
 

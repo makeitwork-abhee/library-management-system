@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface BookService {
     Result<Object> addBook(BookDto bookDto);
-    Result<Object> getBookByBookId(Long bookId);
+    Result<Book> getBookByBookId(Long bookId);
     Result<Object> updateBookById(Long id, BookDto bookDto);
     Result<Object> deleteBookById(Long id);
     Result<List<Book>> getAllBooks();

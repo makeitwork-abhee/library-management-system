@@ -37,7 +37,7 @@ public class MemberServiceImpl implements MemberService {
         }
     }
 
-    public Result<Object> getMemberByMemberId(Long memberId) {
+    public Result<Member> getMemberByMemberId(Long memberId) {
         Optional<Member> member = memberRepository.findById(memberId);
         if (member.isPresent()) {
             return new Result<>("200", "Member found", member.get());
@@ -46,8 +46,8 @@ public class MemberServiceImpl implements MemberService {
         }
     }
 
-    public Result<Object> updateMember(Long id, MemberDto MemberDto) {
-        Result<Object> memberObj = getMemberByMemberId(id);
+    public Result<Member> updateMember(Long id, MemberDto MemberDto) {
+        Result<Member> memberObj = getMemberByMemberId(id);
 
         if (!isMemberCodeNotUnique(MemberDto.getMemberCode())) {
             Member member = (Member) memberObj.getData();
@@ -60,8 +60,8 @@ public class MemberServiceImpl implements MemberService {
         }
     }
 
-    public Result<Object> deleteMemberById(Long id) {
-        Result<Object> bookObj = getMemberByMemberId(id); //will throw exception if member not found
+    public Result<Member> deleteMemberById(Long id) {
+        Result<Member> bookObj = getMemberByMemberId(id); //will throw exception if member not found
 
         memberRepository.deleteById(id);
         return new Result<>("200", "Member deleted successfully");

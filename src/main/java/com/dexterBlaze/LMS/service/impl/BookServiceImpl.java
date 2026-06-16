@@ -37,7 +37,7 @@ public class BookServiceImpl implements BookService {
         }
     }
 
-    public Result<Object> getBookByBookId(Long bookId) {
+    public Result<Book> getBookByBookId(Long bookId) {
 //        return bookRepository.findById(bookId)
 //                .map(book -> new Result<>("200", "Book found: " + book.getTitle()))
 //                .orElse(new Result<>("404", "Book not found for ID: " + bookId));
@@ -50,7 +50,7 @@ public class BookServiceImpl implements BookService {
     }
 
     public Result<Object> updateBookById(Long id, BookDto bookDto) {
-        Result<Object> bookObj = getBookByBookId(id);
+        Result<Book> bookObj = getBookByBookId(id);
 
         if (!isIsbnNotUnique(bookDto.getIsbn())) {
             Book book = (Book) bookObj.getData();
@@ -64,7 +64,7 @@ public class BookServiceImpl implements BookService {
     }
 
     public Result<Object> deleteBookById(Long id) {
-        Result<Object> bookObj = getBookByBookId(id); //will throw exception if book not found
+        Result<Book> bookObj = getBookByBookId(id); //will throw exception if book not found
 
         bookRepository.deleteById(id);
         return new Result<>("200", "Book deleted successfully");

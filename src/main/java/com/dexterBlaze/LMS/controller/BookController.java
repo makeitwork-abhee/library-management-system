@@ -21,7 +21,7 @@ public class BookController {
     }
 
     @GetMapping("/id/{id}") //read
-    public Result<Object> findByBookId(@PathVariable Long id) {
+    public Result<Book> findByBookId(@PathVariable Long id) {
         return bookService.getBookByBookId(id);
     }
 
