@@ -4,6 +4,7 @@ import com.dexterBlaze.LMS.dto.MemberDto;
 import com.dexterBlaze.LMS.dto.Result;
 import com.dexterBlaze.LMS.entity.Member;
 import com.dexterBlaze.LMS.service.impl.MemberServiceImpl;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,11 +33,13 @@ public class MemberController {
         return memberService.updateMember(id, memberDto);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("id/{id}")
     public Result<Member> deleteMemberById(@PathVariable Long id) {
         return memberService.deleteMemberById(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/all")
     public Result<List<Member>> getAllMembers() {
         return memberService.getAllMembers();

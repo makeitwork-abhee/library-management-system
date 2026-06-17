@@ -79,6 +79,7 @@ public class BookServiceImpl implements BookService {
         }
     }
 
+
     private Boolean isIsbnNotUnique(Long isbn) {
         return bookRepository.findByIsbn(isbn).isPresent();
     }

@@ -5,6 +5,7 @@ import com.dexterBlaze.LMS.dto.Result;
 import com.dexterBlaze.LMS.entity.Book;
 import com.dexterBlaze.LMS.service.impl.BookServiceImpl;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,11 +31,13 @@ public class BookController {
         return bookService.updateBookById(id, bookDto);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/id/{id}")
     public Result<Object> deleteBookById(@PathVariable Long id) {
         return bookService.deleteBookById(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/all")
     public Result<List<Book>> getAllBooks() {
         return bookService.getAllBooks();

@@ -1,6 +1,5 @@
 package com.dexterBlaze.LMS.service.impl;
 
-import com.dexterBlaze.LMS.dto.BookDto;
 import com.dexterBlaze.LMS.dto.BookIssueDto;
 import com.dexterBlaze.LMS.dto.Result;
 import com.dexterBlaze.LMS.entity.Book;
@@ -51,7 +50,7 @@ public class BookIssueServiceImpl implements BookIssueService {
         boolean isMemberPresent = member != null;
 
         if(isBookPresent && isMemberPresent) {
-            System.out.println(member.getBookIssues().size());
+
             boolean  hasMaximumIssueLimitExceeded =  hasMaximumIssueLimitExceeded(member);
 
             if(isBookAvailable(book) && !hasMaximumIssueLimitExceeded) {
@@ -64,9 +63,16 @@ public class BookIssueServiceImpl implements BookIssueService {
                         .member(member)
                         .status(IssueStatus.ISSUED.toString())
                         .build();
-                book.getBookIssues().add(bookIssue);
-                member.getBookIssues().add(bookIssue);
+//                book.getBookIssues().add(bookIssue);
+//                member.getBookIssues().add(bookIssue);
                 Long issueId = bookIssueRepository.save(bookIssue).getId();
+
+                System.out.println(member.getBookIssues().size());
+                for(BookIssue b : bookIssue.getMember().getBookIssues()) {
+                    System.out.print(b.getId() + " ");
+                }
+                System.out.println();
+
                 return new Result<>("201", "Book " + book.getTitle() +
                         " to member " + member.getName()  +
                         " has been ISSUED. Issue ID : " + issueId, bookIssue);
@@ -81,10 +87,31 @@ public class BookIssueServiceImpl implements BookIssueService {
         Optional<BookIssue> bookIssueOptional = bookIssueRepository.findById(issueId);
         if(bookIssueOptional.isEmpty()) {
             throw new IssueRecordNotFoundException("Issue record for issue id : " + issueId + " not found.");
-        } else {
+        }
+        else if(bookIssueOptional.get().getStatus().equals(IssueStatus.RETURNED.toString())){
+            return new Result<>("400", "Book already returned for Issue ID : " + issueId);
+        }else {
             BookIssue bookIssue = bookIssueOptional.get();
             bookIssue.setReturnDate(LocalDate.now());
             bookIssue.setStatus(IssueStatus.RETURNED.toString());
+            bookIssue.getBook().setAvailableCopies(bookIssue.getBook().getAvailableCopies()+1);
+//            System.out.println("Before removing : ");
+//            for(BookIssue b : bookIssue.getMember().getBookIssues()) {
+//                System.out.print(b.getId() + " ");
+//            }
+//            System.out.println();
+//            List<BookIssue> revisedList =
+//                    bookIssue.getMember().getBookIssues()
+//                            .stream()
+//                            .filter(bookIssue1 -> !Objects.equals(bookIssue1.getId(), bookIssue.getId()))
+//                            .collect(Collectors.toList());
+//            bookIssue.getMember().setBookIssues(revisedList);
+//            System.out.println("After removing : ");
+//            for(BookIssue b : bookIssue.getMember().getBookIssues()) {
+//                System.out.print(b.getId() + " ");
+//            }
+//            System.out.println();
+//            System.out.println("Size :  " + bookIssue.getMember().getBookIssues().size());
 
             bookIssueRepository.save(bookIssue);
             BookIssueDto bookIssueDto = BookIssueDto.builder()
@@ -118,7 +145,7 @@ public class BookIssueServiceImpl implements BookIssueService {
     }
 
     private boolean hasMaximumIssueLimitExceeded(Member member) {
-        if (member.getBookIssues().size() >= 3) {
+        if (bookIssueRepository.noOfBooksIssuedCurrentlyToAMember(member.getId()) >= 3) {
             throw new MaximumBookLimitExceededException("Book issue limit for member id :" + member.getId() + "has reached maximum");
         } else {
             return false;
